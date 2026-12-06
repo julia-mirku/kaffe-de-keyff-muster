@@ -2250,9 +2250,9 @@ html body .ribbon.entwurf:not(#zz){font-family:var(--body);font-size:13px;font-w
 html body .ribbon.entwurf:not(#zz) b{font-weight:700}
 html body .vw-n .vw-lang:not(#zz){display:none}
 </style>
-<script>try{if(/[?&]tx=1/.test(location.search)||(!/[?&]tx=0/.test(location.search)&&localStorage.getItem('keyff-tx')==='1'))document.documentElement.classList.add('tx1')}catch(e){}</script>
+<script>document.documentElement.classList.add('tx1');try{localStorage.removeItem('keyff-tx')}catch(e){}</script>
 <style id="textur1-06-12">
-/* Julia 06.12: Фактура 1 – Schalter «jetzt | Textur 1» */
+/* Julia 06.12: Фактура 1 fest statt Sand (textur1-fest) */
 .vw-tx .vw-a{cursor:pointer}
 html.tx1{background-color:#EEE3D1!important}
 html.tx1{background:#EEE3D1 url(bg_putz_keyff_hell.webp) 0 0/640px 640px repeat scroll!important}
@@ -2268,8 +2268,6 @@ html.tx1{background:#EEE3D1 url(bg_putz_keyff_hell.webp) 0 0/640px 640px repeat 
 <div class="vw-bar" role="region" aria-label="Variante wählen, nur im Entwurf sichtbar" lang="de">
 <span class="vw-l">Variante wählen</span>
 <span class="vw-b"><a class="vw-a" href="keyff_dunkel.html">Dunkel</a><a class="vw-a" href="keyff_hell.html" aria-current="true">Hell</a></span>
-<span class="vw-l vw-txl">Hintergrund</span>
-<span class="vw-b vw-tx" role="group" aria-label="Hintergrund"><a class="vw-a" href="#" data-tx="0">jetzt</a><a class="vw-a" href="#" data-tx="1">Textur 1</a></span>
 <span class="vw-n">Zwei Varianten zur Wahl: Sie können eine wählen oder beide behalten – am Preis ändert das nichts. <span class="vw-lang">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></span>
 </div>
 
@@ -4428,7 +4426,6 @@ html.tx1{background:#EEE3D1 url(bg_putz_keyff_hell.webp) 0 0/640px 640px repeat 
       if(on){ b.style.backgroundImage='url(bg_putz_keyff_dunkel.webp)'; b.style.backgroundSize='640px 640px'; b.style.backgroundRepeat='repeat'; b.style.backgroundPosition='0 0'; }
       else { b.style.backgroundImage=saved.i; b.style.backgroundSize=saved.s; b.style.backgroundRepeat=saved.r; b.style.backgroundPosition=saved.p; } } }
     [].forEach.call(document.querySelectorAll('.vw-tx .vw-a'),function(a){ var me=a.getAttribute('data-tx')==='1'; if(me===on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
-    [].forEach.call(document.querySelectorAll('.vw-bar .vw-b:not(.vw-tx) .vw-a'),function(a){ var h=a.getAttribute('href').split('?')[0]; a.setAttribute('href', on? h+'?tx=1' : h+'?tx=0'); });
   }
   [].forEach.call(document.querySelectorAll('.vw-tx .vw-a'),function(a){ a.addEventListener('click',function(e){ e.preventDefault();
     var on=a.getAttribute('data-tx')==='1'; R.classList.toggle('tx1',on); try{localStorage.setItem('keyff-tx',on?'1':'0');}catch(x){}
